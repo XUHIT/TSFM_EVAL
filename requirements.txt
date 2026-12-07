@@ -1,0 +1,14 @@
+# Core dependencies
+torch>=2.0.0
+numpy>=1.23.0
+pandas>=1.5.0
+pyyaml>=6.0
+tqdm>=4.65.0
+
+# Environment 1 (tsfm_thuml): Timer, Sundial, Time-MoE
+# transformers==4.40.1
+
+# Environment 2 (tsfm_other): Chronos-2, TimesFM-2.0
+# transformers>=4.41.0
+# chronos-forecasting>=2.0
+# timesfm (install from GitHub: pip install git+https://github.com/google-research/timesfm.git)

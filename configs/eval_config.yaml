@@ -1,0 +1,46 @@
+# Zero-Shot Time Series Foundation Model Evaluation Configuration
+#
+# Recommended conda environments due to transformers version constraints:
+#   - tsfm_thuml: Timer / Sundial / Time-MoE (transformers==4.40.1)
+#   - tsfm_other: Chronos-2 / TimesFM-2.0    (transformers>=4.41)
+
+data:
+  root_path: "Power"
+  datasets:
+    - "GEFC12_station_1_1h.csv"
+    - "GEFC14_farm_01_1h.csv"
+    - "sdwpf_245days_10min.csv"
+
+models:
+  # Local directory containing pretrained checkpoints (can be overridden via
+  # --model_base_path or the TSFM_MODEL_DIR environment variable).
+  base_path: "./checkpoints"
+
+  # Environment 1: tsfm_thuml (transformers==4.40.1)
+  thuml:
+    timer: "timer-base-84m"
+    sundial: "sundial-base-128m"
+    timemoe: "TimeMoE-200M"
+
+  # Environment 2: tsfm_other (transformers>=4.41)
+  other:
+    chronos2: "chronos-2-120m"
+    timesfm20: "timesfm-2.0-500m-pytorch"
+
+  # Unified registry of all configured models
+  available:
+    timer: "timer-base-84m"
+    sundial: "sundial-base-128m"
+    timemoe: "TimeMoE-200M"
+    chronos2: "chronos-2-120m"
+    timesfm20: "timesfm-2.0-500m-pytorch"
+
+eval:
+  seq_len: 480
+  pred_len: 16
+  batch_size: 32
+  device: "cuda"
+
+sampling:
+  # Number of Monte Carlo trajectories for probabilistic models (e.g., Sundial)
+  num_samples: 20
